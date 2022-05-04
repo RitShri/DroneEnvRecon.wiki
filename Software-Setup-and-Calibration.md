@@ -23,6 +23,8 @@ Before we can reconstruct anything using this setup, we must first achieve intri
 * calibration.py - script to capture images on the fisheye camera
 * CalibrationHelpers.py - helper functions for capturing images using the fisheye
 * zed_capture.py - script to capture images and pointclouds on the ZED2 camera
+* zed_spatial_map.py - script that capures a fused point cloud on the ZED2 camera
+
 
 ### calibration.py
 
@@ -38,4 +40,12 @@ Within _save_sbs_image_, change the directory the images from the ZED are saved 
 In our example, "calib_zed" is the directory that is being saved to.
 
 ` cv2.imwrite("calib_zed"+'/'+filename, image_cv_left)`
+
+### zed_spatial_map.py:
+
+Constructs a Spatial Map Fused point Cloud and saves Zed Rotation and Translation Matrices at that timestamp. Click S on the image viewer to start saving a fused point cloud. A second click of S will stop saving the fused point cloud and write the point cloud to a .ply file. Q to Exit the program. Point Cloud and JSON with R_T Matrices is saved in same directory program is run from. Modify save paths on line 145-150.
+
+### record_fish_zed.py:
+Record both Fisheye and Zed data simulatenously. Run by clicking S on the viewer to begin capturing data, and click S again to stop and save data. Q to exit both programs. 
+
 
