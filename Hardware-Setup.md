@@ -9,3 +9,7 @@ You will need:
 * NVIDIA Jetson Nano or Jetson NX
 
 TODO: How to assemble mount here
+
+* Make sure fisheye camera (MIPI/CSI camera) is plugged in BEFORE the power cable is plugged in. Doing otherwise can result in burning the port on the Jetson.
+* Plug in monitor cable (HDMI), keyboard + mouse (USB x2), and power cables. Log into the Jetson.
+
