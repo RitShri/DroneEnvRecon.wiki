@@ -12,11 +12,30 @@ Before we can reconstruct anything using this setup, we must first achieve intri
 2. Run record_fish_zed.py.
 3. Position the chessboard so that it is in the view of both cameras, and press 's' to take a synchronized image from both the fisheye and the ZED.
 4. Repeat Step 3 around 20 times with the chessboard in different positions. Press 'q' to close the program.
+5. Run calcRT.py, changing the image file location folders as needed as inputs into the script. This will write a JSON file with the best Rotation and Translation approximation between the fisheye and 1 ZED camera. 
 
 
 ***
 
 
 ## Scripts Utilized:
+* record_fish_zed.py - allows for synchronized calls to capture from fisheye camera and ZED2 camera
+* calibration.py - script to capture images on the fisheye camera
+* CalibrationHelpers.py - helper functions for capturing images using the fisheye
+* zed_capture.py - script to capture images and pointclouds on the ZED2 camera
 
+### calibration.py
+
+To set the directory where the calibration images from the fisheye will save to, change the parameter inside line 11 to the name of the folder:
+In our example, "data" is the folder images are saved to. It is recommended to choose a different name for your fisheye images from your ZED images in order to effectively parse through them.
+
+`CalibrationHelpers.CaptureImages('calib_fish')` 
+
+### zed_capture.py
+
+Within _save_sbs_image_, change the directory the images from the ZED are saved to by changing the first portion of the opencv imwrite call. 
+
+In our example, "calib_zed" is the directory that is being saved to.
+
+` cv2.imwrite("calib_zed"+'/'+filename, image_cv_left)`
 
