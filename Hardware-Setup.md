@@ -1,4 +1,4 @@
-##You will need: 
+## You will need: 
 
 * Mount (STL included in repo)
 * 2 Stereolabs ZED2 Depth Cameras
