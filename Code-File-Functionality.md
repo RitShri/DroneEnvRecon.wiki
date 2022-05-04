@@ -1,0 +1,5 @@
+Zed_Spatial_Map.py: Constructs a Spatial Map Fused point Cloud using PyZed. Scans for a point cloud once every half second. While scanning for point cloud it also saves Zed Rotation and Translation Matrices at that timestamp. Run using python3 and click S on the image viewer to start saving a fused point cloud. A second click of S will stop saving the fused point cloud and write the point cloud to a .ply file. Q to Exit the program. Point Cloud and JSON with R_T Matrices is saved in same directory program is run from. Modify save paths on line 145-150.
+
+Spatial_Visualizer.py: Visualizes the fused point cloud .ply file returned from zed_spatial_map.py
+
+Zed_capture.py: Saves and Records point clouds once every second. Similarly, stores Zed Rotation and Translation Matrices at this timestamp. Can be modified to store images using save_sbs_image function insted of save_point_cloud. Run using python3 and click S anywhere on the screen to start saving point clouds. Click q to stop saving point clouds. Writing the point cloud files might take some time at the end of functioning. Modify save directorial line 211 and line 70. 
